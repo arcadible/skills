@@ -206,34 +206,34 @@ const CLOCK = `(() => {
     step(ms);
     stepAnimations(ms);
   };
-  // A game that calls initStart() says it's ready with initComplete(), once
-  // its first frame is drawn: wait for that, if it starts.
+  // A game that holds the splash, with init({ splash: true }), says it's
+  // ready when splash.hide() resolves, once its first frame is drawn: wait
+  // for that, if it holds it.
   window.__recordStarted = false;
   window.__recordReady = false;
   let sdk;
-  const wrap = (value, name, then) => {
-    const original = value?.[name];
-    if (typeof original === "function") {
-      value[name] = (...args) => {
-        const result = original.apply(value, args);
-        Promise.resolve(result).finally(then);
-        return result;
-      };
-    }
-  };
   Object.defineProperty(window, "arcadible", {
     configurable: true,
     get: () => sdk,
     set: (value) => {
       sdk = value;
-      const start = value?.initStart;
-      if (typeof start === "function") {
-        value.initStart = (...args) => {
-          window.__recordStarted = true;
-          return start.apply(value, args);
-        };
+      const init = value?.init;
+      const splash = value?.splash;
+      if (typeof init !== "function" || typeof splash?.hide !== "function") {
+        return;
       }
-      wrap(value, "initComplete", () => (window.__recordReady = true));
+      value.init = (...args) => {
+        if (args[0]?.splash === true) window.__recordStarted = true;
+        return init.apply(value, args);
+      };
+      value.splash = Object.freeze({
+        ...splash,
+        hide: (...args) => {
+          const result = splash.hide(...args);
+          Promise.resolve(result).finally(() => (window.__recordReady = true));
+          return result;
+        },
+      });
     },
   });
 })();`;
@@ -268,8 +268,8 @@ await page.goto(url, { waitUntil: "load" }).catch((error) => {
     `${url} didn't load (${error.message.split("\n")[0]}): is arc serve running, and is this its Game only address?`,
   );
 });
-// ready when initComplete() resolves, or, for a game without it, once the
-// network is quiet for half a second.
+// ready when splash.hide() resolves, or, for a game that doesn't hold the
+// splash, once the network is quiet for half a second.
 const timeout = Number(values.timeout) * 1000;
 await Promise.race([
   page.waitForFunction(() => window.__recordReady, null, { timeout }),
@@ -289,7 +289,7 @@ await Promise.race([
   await browser.close();
   fail(
     started
-      ? `the game called initStart() but not initComplete() in ${values.timeout} s`
+      ? `the game called init({ splash: true }) but its splash.hide() didn't resolve in ${values.timeout} s`
       : `the page kept loading for ${values.timeout} s (no quiet half second on the network)`,
   );
 });
