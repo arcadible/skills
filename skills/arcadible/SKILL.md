@@ -5,8 +5,9 @@ description: >
   Making, publishing, and updating games on Arcadible with the arc CLI. Use when a project has an
   arcadible.toml, when asked to put a game on Arcadible or bring an existing web game there, when
   fixing an arc validate or arc deploy error, when writing a game's store page (its README and the
-  art in .arcadible/), when adding the Arcadible SDK's loading screen, saves, pausing, or players,
-  or when recording a game's screenshots and videos for its store page.
+  art in .arcadible/), when adding the Arcadible SDK's loading screen, saves, pausing, players,
+  invites, live play, values, or server code, or when recording a game's screenshots and videos for
+  its store page.
 ---
 
 # Make games for Arcadible
@@ -34,13 +35,21 @@ Markdown at its address plus `.md`, as linked below. Resolve a page's relative l
 | Change how it saves                      | [Saves](https://developer.arcadible.com/build/saves.md), then [`arcadible.saves`](https://developer.arcadible.com/references/arcadible-sdk/saves.md)                        |
 | Change how it pauses                     | [Pausing](https://developer.arcadible.com/build/pausing.md)                                                                                                                 |
 | Show who's playing                       | [Players](https://developer.arcadible.com/build/players.md), then [`arcadible.players`](https://developer.arcadible.com/references/arcadible-sdk/players.md)                |
+| Run server code                          | [Server Code](https://developer.arcadible.com/build/server-code.md)                                                                                                         |
+| Play together, live                      | [Live Play](https://developer.arcadible.com/build/live-play.md), then [`arcadible.wires`](https://developer.arcadible.com/references/arcadible-sdk/wires.md)                |
+| Invite a friend                          | [Invites](https://developer.arcadible.com/build/invites.md), then [`arcadible.links`](https://developer.arcadible.com/references/arcadible-sdk/links.md)                    |
+| Publish content without a release        | [`arcadible.values`](https://developer.arcadible.com/references/arcadible-sdk/values.md)                                                                                    |
 | Change `arcadible.toml`                  | [Arcadible Manifest](https://developer.arcadible.com/references/arcadible-manifest.md)                                                                                      |
 | Change the store page                    | [Your Store Page](https://developer.arcadible.com/publish/store-page.md), [Screenshots](https://developer.arcadible.com/publish/screenshots.md), and [Arcadible Markdown](https://developer.arcadible.com/references/arcadible-markdown.md) |
 | Test it                                  | [Testing](https://developer.arcadible.com/build/testing.md)                                                                                                                 |
 | Deploy, release, or fix a failed release | [Arcadible CLI](https://developer.arcadible.com/references/arcadible-cli.md) and [Releases](https://developer.arcadible.com/publish/releases.md)                             |
 | Release from GitHub                      | [Deploying from GitHub](https://developer.arcadible.com/publish/deploying-from-github.md)                                                                                   |
 | Make it public                           | [Going Public](https://developer.arcadible.com/publish/going-public.md)                                                                                                     |
-| Act on an error code                     | [Errors](https://developer.arcadible.com/references/errors.md), and [Limits](https://developer.arcadible.com/references/limits.md) for a size or count                     |
+| Act on an error code                     | [Errors](https://developer.arcadible.com/references/errors.md), and [Limits](https://developer.arcadible.com/references/limits.md) for a size or count                      |
+
+A task with a working example has a recipe in [arcadible/recipes](https://github.com/arcadible/recipes),
+and its page links it: copy one with `arc init <project> -t arcadible/recipes/<name>`, or read its
+code, rather than writing it from the page alone.
 
 If the project has an `AGENTS.md` from `arc init`, it was written when the project was created:
 where it and the docs differ, follow the docs. If you can't reach the docs, say so to the user,
