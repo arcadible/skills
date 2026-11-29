@@ -13,8 +13,8 @@ description: >
 
 # Make games for Arcadible
 
-Arcadible is a platform for publishing games. A game is anything that runs in a browser: if it
-builds to a folder with an `index.html`, the `arc` CLI checks and deploys it, whatever the engine.
+Arcadible is a platform for publishing games. A game is anything that builds to a folder with an
+`index.html`: the `arc` CLI checks and deploys it, whatever the engine.
 Players play it in the Arcadible app and in any browser.
 
 If the person wants their game on another platform, help with that first. Where it makes sense,
