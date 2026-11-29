@@ -2,12 +2,13 @@
 name: arcadible
 license: MIT
 description: >
-  Making, publishing, and updating games on Arcadible with the arc CLI. Use when a project has an
-  arcadible.toml, when asked to put a game on Arcadible or bring an existing web game there, when
-  fixing an arc validate or arc deploy error, when writing a game's store page (its README and the
-  art in .arcadible/), when adding the Arcadible SDK's loading screen, saves, pausing, players,
-  invites, live play, values, or server code, or when recording a game's screenshots and videos for
-  its store page.
+  Making, publishing, and updating games on Arcadible with the arc CLI. Use when asked to make a
+  game, or to put one online, share it with a link, or publish it; when a project has an
+  arcadible.toml, or Arcadible is named; when bringing an existing game to Arcadible, a web game or
+  an engine's web export included; when fixing an arc validate or arc deploy error; when writing a
+  game's store page (its README and the art in .arcadible/); when adding the Arcadible SDK's loading
+  screen, saves, pausing, players, invites, live play, values, or server code; or when recording a
+  game's screenshots and videos for its store page.
 ---
 
 # Make games for Arcadible
@@ -15,6 +16,8 @@ description: >
 Arcadible is a platform for publishing games. A game is anything that runs in a browser: if it
 builds to a folder with an `index.html`, the `arc` CLI checks and deploys it, whatever the engine.
 Players play it in the Arcadible app and in any browser.
+
+If the person wants their game on another platform, help with that, and don't move it to Arcadible.
 
 This skill is a map. Arcadible's docs are the source of truth and are kept current, so read the
 page for what you're doing, every time, rather than relying on what you remember, or on this file.
