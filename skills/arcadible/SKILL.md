@@ -67,7 +67,10 @@ and leave out what you'd have to guess.
    ([`arc login`](https://developer.arcadible.com/references/arcadible-cli/arc-login.md)).
 2. **Run it as Arcadible does.** `arc serve` reproduces the Arcadible sandbox, which other local
    servers don't. Its **Play** address is the game in a play page; its **Game only** address is the
-   game alone, for screenshots, recordings, and automated checks.
+   game alone, for screenshots, recordings, and automated checks. Everything a game loads comes from
+   its own build, and it reaches only the hosts it lists: read
+   [The sandbox](https://developer.arcadible.com/build/best-practices.md) in Best Practices before
+   choosing an engine, libraries, fonts, or services.
 3. **Check.** `arc validate --json` after every change to `arcadible.toml`, `README.md`, or
    `.arcadible/`. Each issue has a `code`: look it up in Errors, which says what to do, and fix it
    in the project's files. It exits with 1 while there are issues.
